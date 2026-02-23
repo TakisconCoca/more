@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de More 💖</title>
+    <!-- Importando fuentes tiernas y elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales y fondo */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background-image: url('https://xatimg.com/image/zIUKCHUvCqas.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Capa oscura/clara para asegurar que el contenido resalte */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 235, 240, 0.2); /* Tono rosado muy sutil */
+            z-index: 1;
+        }
+
+        /* Contenedor principal (Tarjeta de perfil) */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.8);
+            z-index: 10;
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.4s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Contenedor de la foto y sus efectos */
+        .image-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Efecto tierno alrededor de la foto (anillo giratorio) */
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: -12px; bottom: -12px;
+            border: 4px dotted #ff85a2;
+            border-radius: 50%;
+            animation: spin 15s linear infinite;
+            opacity: 0.8;
+        }
+
+        /* Segundo anillo para más ternura */
+        .image-container::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border: 2px solid #ffb6c1;
+            border-radius: 50%;
+            animation: spin-reverse 10s linear infinite;
+        }
+
+        /* Foto de perfil */
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: contain;
+            background-color: rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Efecto al tocar/pasar el mouse por la imagen */
+        .profile-img:hover, .profile-img:active {
+            transform: scale(1.12) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.9);
+            border: 4px solid #fff;
+        }
+
+        /* Nombre */
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: #d81b60; /* Rosa oscuro elegante */
+            margin: 10px 0 0 0;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            letter-spacing: 3px;
+        }
+
+        /* Mensaje */
+        .message {
+            font-size: 1.05rem;
+            color: #5a4b50;
+            line-height: 1.6;
+            margin-top: 15px;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 1.2rem;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+
+        /* Animaciones CSS */
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spin-reverse {
+            100% { transform: rotate(-360deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Estilos para los corazones flotantes del fondo */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            animation: fadeInOut forwards ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(0);
+                filter: blur(4px); /* Sin sombra, solo difuminado */
+            }
+            30% {
+                opacity: 0.5; /* Opacidad bajada al 50% */
+                transform: scale(1) translateY(-15px);
+                filter: blur(0px);
+            }
+            70% {
+                opacity: 0.5; /* Opacidad bajada al 50% */
+                transform: scale(1) translateY(-30px);
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.2) translateY(-45px);
+                filter: blur(4px); /* Sin sombra, solo difuminado */
+            }
+        }
+        
+        /* Destellos al tocar la foto */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+            animation: sparkleAnim 0.8s forwards;
+            z-index: 100;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Botón de música discreto */
+        .music-btn {
+            margin: 20px auto 0 auto; /* Centrado debajo del texto */
+            background: rgba(255, 192, 203, 0.4); /* Fondo rosita sutil */
+            border: 1px solid rgba(255, 105, 180, 0.4); /* Borde rosa delicado */
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0.5; /* Muy discreto */
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            color: #d81b60;
+        }
+        
+        .music-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Capa sutil para mejorar legibilidad -->
+    <div class="overlay"></div>
+
+    <!-- Tarjeta Principal -->
+    <div class="profile-card">
+        <div class="image-container" id="imgContainer">
+            <img src="https://xatimg.com/image/gdV1deZYYnR0.png" alt="Foto de More" class="profile-img" id="profileImg">
+        </div>
+        
+        <h1 class="name">More</h1>
+        
+        <p class="message">
+            Ninguna mujer será como yo; Así sea más bonita o tenga mejor cuerpo, nada ni nadie tendrá mi esencia, mi forma de amar, mi forma de ver la vida, mi lealtad, estar en las buenas y en las malas y mucho menos mi corazon <span class="heart-icon">♡</span>.
+        </p>
+
+        <!-- Botón discreto reubicado debajo del texto -->
+        <button id="musicToggle" class="music-btn" title="Pausar/Reproducir Música">🎵</button>
+    </div>
+
+    <!-- Elementos de audio (Reproductor oculto) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.dropbox.com/scl/fi/jgdrisja4vtw16a2xx30w/YTDown.com_YouTube_Media_K5VZGDyX_qs_001_480p.mp4?rlkey=06noez86oysi5ctmdzo0o90lt&st=kd88xl3n&raw=1" type="audio/mp4">
+    </audio>
+
+    <!-- Script para los corazones de fondo y efecto de toque -->
+    <script>
+        // Función para crear corazones flotantes de forma lenta y tierna
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            // Único corazón solicitado
+            heart.innerText = '🩷';
+            
+            // Posición aleatoria en toda la pantalla (horizontal y vertical)
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 1.5 + 1;
+            heart.style.fontSize = size + 'rem';
+            
+            // Duración del efecto difuminado mucho más rápida (entre 2 y 4 segundos)
+            const duration = Math.random() * 2 + 2;
+            heart.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(heart);
+            
+            // Eliminar el corazón cuando termine su animación para no saturar la memoria
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Crear un corazón nuevo cada 300 milisegundos para que llenen la pantalla gradualmente
+        setInterval(createFloatingHeart, 300);
+        
+        // Crear algunos corazones al inicio dispersos por todos lados
+        for(let i=0; i<12; i++) {
+            setTimeout(createFloatingHeart, i * 100);
+        }
+
+        // Efecto especial de destellos al tocar o hacer clic en la imagen
+        const profileImg = document.getElementById('profileImg');
+        const imgContainer = document.getElementById('imgContainer');
+
+        function createSparkles(e) {
+            for(let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                
+                // Posición alrededor del centro de la imagen
+                const angle = Math.random() * Math.PI * 2;
+                const radius = Math.random() * 60 + 40;
+                
+                const centerX = imgContainer.offsetWidth / 2;
+                const centerY = imgContainer.offsetHeight / 2;
+                
+                sparkle.style.left = (centerX + Math.cos(angle) * radius) + 'px';
+                sparkle.style.top = (centerY + Math.sin(angle) * radius) + 'px';
+                
+                const size = Math.random() * 6 + 2;
+                sparkle.style.width = size + 'px';
+                sparkle.style.height = size + 'px';
+                
+                imgContainer.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 800);
+            }
+        }
+
+        // Soportar tanto clicks como toques en pantallas táctiles
+        profileImg.addEventListener('click', createSparkles);
+        profileImg.addEventListener('touchstart', (e) => {
+            // e.preventDefault(); // Descomentar si no quieres que el toque simule un click
+            createSparkles(e);
+        });
+
+        // --- Lógica de la música de fondo ---
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let hasInteractedWithMusic = false;
+
+        // Función para alternar entre play y pausa
+        function toggleMusic(e) {
+            if (e) e.stopPropagation(); // Evitar que el clic pause y luego el click de la pantalla lo vuelva a reproducir
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.innerText = '⏸️'; // Icono de pausa
+                musicToggle.style.opacity = '0.4'; // Se vuelve más discreto al reproducir
+            } else {
+                bgMusic.pause();
+                musicToggle.innerText = '🎵'; // Icono de música
+                musicToggle.style.opacity = '0.9'; // Más visible cuando está pausado
+            }
+            hasInteractedWithMusic = true;
+        }
+
+        // Evento para el botón de música
+        musicToggle.addEventListener('click', toggleMusic);
+        musicToggle.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            toggleMusic(e);
+        });
+
+        // Intentar reproducir automáticamente al cargar
+        window.addEventListener('load', () => {
+            bgMusic.volume = 0.5; // Volumen suave (50%)
+            bgMusic.play().then(() => {
+                musicToggle.innerText = '⏸️';
+            }).catch(() => {
+                // Silencioso: el navegador bloqueó el autoplay, esperamos a que toquen la pantalla
+            });
+        });
+
+        // Reproducir al tocar cualquier parte de la pantalla (si no está sonando ya)
+        const playOnInteraction = () => {
+            if (!hasInteractedWithMusic && bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.innerText = '⏸️';
+                hasInteractedWithMusic = true;
+            }
+        };
+
+        document.body.addEventListener('click', playOnInteraction);
+        document.body.addEventListener('touchstart', playOnInteraction);
+
+    </script>
+</body>
+</html>
